@@ -162,6 +162,15 @@ $ToolsCatalog = @(
         RelPath     = 'tools/dev-multi-net-booster/DevMultiNetBooster.bat'
         Description = 'Multi-adapter Wi-Fi aggregator, dispatch proxy, and parallel speed booster'
         Sha256      = ''
+    },
+    @{
+        Id          = 'windows-cleaner'
+        Alias       = @('13', 'win-clean', 'windows-cleaner', 'dev-windows-cleaner', 'winclean', 'dism', 'clean')
+        Name        = 'DEV Windows Cleaner'
+        File        = 'DevWindowsCleaner.bat'
+        RelPath     = 'tools/dev-windows-cleaner/DevWindowsCleaner.bat'
+        Description = 'Automated Windows C: drive temp, Update cache, DISM, Store, and RAM cache cleaner'
+        Sha256      = ''
     }
 )
 

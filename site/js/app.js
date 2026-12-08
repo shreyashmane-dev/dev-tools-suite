@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initSearchAndFilter();
   initCommandSwitcher();
   initFAQ();
+  initModalHandlers();
 });
 
 // Theme Management (Cyber Dark -> Midnight -> Studio Light)
@@ -104,9 +105,11 @@ function renderToolsGrid() {
     const q = searchQuery.toLowerCase();
     const matchesQuery = !q || (
       tool.name.toLowerCase().includes(q) ||
+      tool.shortId.toLowerCase().includes(q) ||
       tool.tagline.toLowerCase().includes(q) ||
       tool.description.toLowerCase().includes(q) ||
-      tool.id.toLowerCase().includes(q)
+      tool.id.toLowerCase().includes(q) ||
+      (tool.features || []).some(f => f.toLowerCase().includes(q))
     );
     return matchesFilter && matchesQuery;
   });
@@ -221,7 +224,7 @@ function renderDownloadsTable() {
       <td><code>${escapeHtml(tool.fileName)}</code></td>
       <td>v${escapeHtml(tool.version)}</td>
       <td>${escapeHtml(tool.fileSize || '15 KB')}</td>
-      <td><span class="hash-badge" title="${tool.sha256 || ''}">${shortHash}</span></td>
+      <td><span class="hash-badge" style="cursor:pointer;" title="${tool.sha256 ? 'Click to copy SHA-256: ' + tool.sha256 : ''}" onclick="copyHash('${escapeAttr(tool.sha256 || '')}')">${shortHash}</span></td>
       <td>
         <button onclick="downloadTool('${tool.id}', event)" class="btn-action-download" title="Download standalone ${tool.fileName}">
           ${ICONS.download} Download
@@ -343,19 +346,46 @@ window.closeToolModal = function () {
 };
 
 // Clipboard Copy with Animated Feedback
+function writeClipboard(text, onSuccess) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+  } else {
+    fallbackCopy(text, onSuccess);
+  }
+}
+
+function fallbackCopy(text, onSuccess) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  onSuccess();
+}
+
 window.copyPowerShell = function (btnElement, commandText) {
-  navigator.clipboard.writeText(commandText).then(() => {
-    handleCopySuccess(btnElement);
-  }).catch(() => {
-    const ta = document.createElement('textarea');
-    ta.value = commandText;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    handleCopySuccess(btnElement);
-  });
+  writeClipboard(commandText, () => handleCopySuccess(btnElement));
 };
+
+window.copyHash = function (hashText) {
+  if (!hashText) return;
+  writeClipboard(hashText, () => showToast('SHA-256 checksum copied to clipboard!'));
+};
+
+function initModalHandlers() {
+  const modal = document.getElementById('toolModal');
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeToolModal();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+      closeToolModal();
+    }
+  });
+}
 
 function handleCopySuccess(btn) {
   if (!btn) return;

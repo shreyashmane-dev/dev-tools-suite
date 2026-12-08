@@ -31,7 +31,7 @@ Every tool in the suite is a **self-contained, standalone `.BAT` script** that r
 - [Two Ways to Use DEV](#two-ways-to-use-dev)
   - [Method 1: Run via One-Line PowerShell Command](#method-1-run-via-one-line-powershell-command)
   - [Method 2: Standalone .BAT Download](#method-2-standalone-bat-download)
-- [The 12 Tools](#the-12-tools)
+- [The 13 Tools](#the-13-tools)
   - [1. DEV Setup Center](#1-dev-setup-center)
   - [2. DEV Project Forge](#2-dev-project-forge)
   - [3. DEV Doctor](#3-dev-doctor)
@@ -44,6 +44,7 @@ Every tool in the suite is a **self-contained, standalone `.BAT` script** that r
   - [10. DEV Key Forge](#10-dev-key-forge)
   - [11. DEV RAM Booster](#11-dev-ram-booster)
   - [12. DEV Multi-Net Booster](#12-dev-multi-net-booster)
+  - [13. DEV Windows Cleaner](#13-dev-windows-cleaner)
 - [Adding More Tools (Automated Workflow)](#adding-more-tools-automated-workflow)
 - [Frontend UI/UX & SEO Architecture](#frontend-uiux--seo-architecture)
 - [PowerShell Web Launcher](#powershell-web-launcher)
@@ -126,6 +127,8 @@ powershell -ep bypass -c "& ([scriptblock]::Create((irm https://raw.githubuserco
    - `-Tool server` &rarr; DEV Quick Server
    - `-Tool keygen` &rarr; DEV Key Forge
    - `-Tool ram` &rarr; DEV RAM Booster
+   - `-Tool multi-net` &rarr; DEV Multi-Net Booster
+   - `-Tool windows-cleaner` &rarr; DEV Windows Cleaner
 3. Paste the command into PowerShell and press <kbd>Enter</kbd>.
 4. The launcher downloads the tool to `%LOCALAPPDATA%\DevToolsSuite`, verifies the file size, and executes the batch file locally.
 
@@ -345,6 +348,18 @@ Installed: 4                          Missing: 4
 - **Real-Time Adapter Socket Benchmark**: Tests latency and TCP socket connectivity independently across each interface to confirm readiness before large downloads.
 - **1-Click System Proxy Toggle**: Effortlessly route system-wide browser traffic through the multi-network aggregator and restore normal settings with a single keypress.
 
+### 13. DEV Windows Cleaner
+**File:** [`tools/dev-windows-cleaner/DevWindowsCleaner.bat`](tools/dev-windows-cleaner/DevWindowsCleaner.bat)  
+**Short ID:** `windows-cleaner` | **Category:** System Maintenance  
+**Purpose:** Automated Windows C: drive cleanup and RAM cache purge utility.
+
+- **Full Automated Windows Cleanup + RAM Cache Purge**: One-click all-in-one pass combining all disk cleanup stages with RAM cache purging.
+- **User & System Temporary Files**: Clears `%TEMP%` and `C:\Windows\Temp` safely.
+- **Windows Update Download Cache**: Stops `wuauserv`, clears `%windir%\SoftwareDistribution\Download`, and restarts the service.
+- **DISM Component Cleanup**: Runs `DISM /Online /Cleanup-Image /StartComponentCleanup` to reclaim WinSxS space.
+- **Microsoft Store Cache Reset**: Resets Store cache via `wsreset.exe`.
+- **RAM Cache Purge**: Trims process working sets via `psapi.dll` (`EmptyWorkingSet`), flushes DNS cache, and purges the Windows Kernel Standby List & Modified Page List when elevated.
+
 ---
 
 ## Adding More Tools (Automated Workflow)
@@ -444,6 +459,7 @@ All release artifacts are cryptographically hashed using SHA-256. Hashes are per
 | **DEV RAM Booster** | `DevRamBooster.bat` | 26 KB | `F1EF11A2F88F...` | [Download](tools/dev-ram-booster/DevRamBooster.bat) |
 | **DEV Setup Center** | `DevSetupCenter.bat` | 27 KB | `5E9CFA98516B...` | [Download](tools/dev-setup-center/DevSetupCenter.bat) |
 | **DEV System Toolkit** | `DevSystemToolkit.bat` | 15 KB | `C2878727CD62...` | [Download](tools/dev-system-toolkit/DevSystemToolkit.bat) |
+| **DEV Windows Cleaner** | `DevWindowsCleaner.bat` | 17 KB | `640205172FCF...` | [Download](tools/dev-windows-cleaner/DevWindowsCleaner.bat) |
 
 ---
 
@@ -495,8 +511,14 @@ DevToolsSuite/
 │   ├── dev-key-forge/               # Tool 10: SSH & cryptographic keygen
 │   │   ├── DevKeyForge.bat
 │   │   └── launch.ps1
-│   └── dev-ram-booster/             # Tool 11: Laptop RAM cache & memory booster
-│       ├── DevRamBooster.bat
+│   ├── dev-ram-booster/             # Tool 11: Laptop RAM cache & memory booster
+│   │   ├── DevRamBooster.bat
+│   │   └── launch.ps1
+│   ├── dev-multi-net-booster/       # Tool 12: Multi-adapter Wi-Fi aggregator
+│   │   ├── DevMultiNetBooster.bat
+│   │   └── launch.ps1
+│   └── dev-windows-cleaner/         # Tool 13: Automated C: drive & RAM cache cleaner
+│       ├── DevWindowsCleaner.bat
 │       └── launch.ps1
 ├── launcher/
 │   └── DevLauncher.ps1              # Unified PowerShell web launcher

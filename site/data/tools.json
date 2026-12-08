@@ -1,4 +1,4 @@
-﻿{
+{
     "suite":  {
                   "name":  "DEV Tools Suite",
                   "provider":  "AnoS",
@@ -598,6 +598,57 @@
                                       "  OPERATIONS MENU",
                                       "    [1] Start Primary Action",
                                       "    [2] Options \u0026 System Telemetry",
+                                      "    [0] Exit"
+                                  ]
+                  },
+                  {
+                      "id":  "dev-windows-cleaner",
+                      "shortId":  "windows-cleaner",
+                      "name":  "DEV Windows Cleaner",
+                      "title":  "Windows Cleaner",
+                      "tagline":  "Automated C: Drive Cleanup \u0026 RAM Cache Purge Utility",
+                      "description":  "Automate Windows temp cleanup, Windows Update cache reset, DISM WinSxS component cleanup, Microsoft Store cache reset, and RAM cache purging.",
+                      "version":  "1.0.0",
+                      "status":  "Production Ready",
+                      "batPath":  "tools/dev-windows-cleaner/DevWindowsCleaner.bat",
+                      "fileName":  "DevWindowsCleaner.bat",
+                      "fileSize":  "17 KB",
+                      "sha256":  "640205172FCFBE5F9A32CE64F50A389F242613D7F040254031D8ECE672AF910E",
+                      "powershellCommand":  "$f = \"$env:TEMP\\DevLauncher.ps1\"; irm \u0027https://raw.githubusercontent.com/shreyashmane-dev/dev-tools-suite/main/launcher/DevLauncher.ps1\u0027 -OutFile $f; \u0026 $f -Tool windows-cleaner; rm $f",
+                      "downloadUrl":  "https://raw.githubusercontent.com/shreyashmane-dev/dev-tools-suite/main/tools/dev-windows-cleaner/DevWindowsCleaner.bat",
+                      "githubUrl":  "https://github.com/shreyashmane-dev/dev-tools-suite/blob/main/tools/dev-windows-cleaner/DevWindowsCleaner.bat",
+                      "icon":  "activity",
+                      "features":  [
+                                       "Clears User (%TEMP%) and System (C:\\Windows\\Temp) temporary files",
+                                       "Stops wuauserv and clears Windows Update Download Cache",
+                                       "Runs DISM /Online /Cleanup-Image /StartComponentCleanup",
+                                       "Resets Microsoft Store cache via wsreset.exe",
+                                       "Clears RAM cache (Process Working Sets \u0026 Kernel Standby List)"
+                                   ],
+                      "requirements":  {
+                                           "os":  "Windows 10 / 11 (x64, ARM64)",
+                                           "shell":  "cmd.exe or Windows Terminal",
+                                           "dependencies":  "Built-in Windows components \u0026 PowerShell",
+                                           "privileges":  "Administrator recommended for System Temp, WU, DISM \u0026 Kernel RAM purge"
+                                       },
+                      "preview":  [
+                                      "+==============================================================================+",
+                                      "|    ____  _______     __   ______            __        _____       _ __       |",
+                                      "|   / __ \\/ ____/ |   / /  /_  __/___  ____  / /____   / ___/__  __(_) /____   |",
+                                      "|  / / / / __/  | |  / /    / / / __ \\/ __ \\/ / ___/   \\__ \\/ / / / / __/ _ \\  |",
+                                      "| / /_/ / /___  | | / /    / / / /_/ / /_/ / (__  )   ___/ / /_/ / / /_/  __/  |",
+                                      "|/_____/_____/  |___/     /_/  \\____/\\____/_/____/   /____/\\__,_/_/\\__/\\___/   |",
+                                      "+==============================================================================+",
+                                      ":: DEV Windows Cleaner  [ Provider: AnoS :: Version: v1.0.0 :: Windows ]",
+                                      "--------------------------------------------------------------------------------",
+                                      "",
+                                      "  MAIN MENU",
+                                      "    [1] Full Automated Windows Cleanup + RAM Cache Purge",
+                                      "    [2] Clear User \u0026 System Temporary Files",
+                                      "    [3] Clear Windows Update Download Cache",
+                                      "    [4] Run DISM Component Cleanup",
+                                      "    [5] Reset Microsoft Store Cache",
+                                      "    [6] Clear RAM Cache (Standby List \u0026 Process Working Sets)",
                                       "    [0] Exit"
                                   ]
                   }
