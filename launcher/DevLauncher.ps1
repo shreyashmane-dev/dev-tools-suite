@@ -235,7 +235,7 @@ if (-not $Tool) {
     }
     Write-Host "  [0 ] Exit" -ForegroundColor Red
     Write-Host ""
-    $sel = (Read-Host "  Enter choice [0-10]").Trim()
+    $sel = (Read-Host "  Enter choice [0-$($ToolsCatalog.Count)]").Trim()
     if ($sel -eq '0' -or -not $sel) {
         Write-Host "  Launcher closed." -ForegroundColor Gray
         exit 0
@@ -261,13 +261,18 @@ if (-not $SelectedEntry) {
 }
 
 # Determine script source: Local repository clone or Remote download
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$RepoRoot = Split-Path -Parent $ScriptDir
-$LocalCandidate = Join-Path $RepoRoot $SelectedEntry.RelPath.Replace('/', '\')
+$LocalCandidate = $null
+$ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } elseif ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { $null }
+if ($ScriptDir -and (Test-Path -LiteralPath $ScriptDir)) {
+    $RepoRoot = Split-Path -Parent $ScriptDir
+    if ($RepoRoot) {
+        $LocalCandidate = Join-Path $RepoRoot $SelectedEntry.RelPath.Replace('/', '\')
+    }
+}
 
 $ExecutionTarget = $null
 
-if (Test-Path -LiteralPath $LocalCandidate) {
+if ($LocalCandidate -and (Test-Path -LiteralPath $LocalCandidate)) {
     Write-Host "  [INFO] Using local tool file from repository clone..." -ForegroundColor Cyan
     $ExecutionTarget = $LocalCandidate
 }
